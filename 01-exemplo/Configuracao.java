@@ -18,7 +18,7 @@ public class Configuracao {
         return instancia;
     }
 
-    public getNumeroDeInstancias(){
+    public int getNumeroDeInstancias() {
         return numeroDeInstancias;
     }
 }
