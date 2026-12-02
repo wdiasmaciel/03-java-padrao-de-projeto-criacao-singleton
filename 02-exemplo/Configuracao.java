@@ -1,30 +1,31 @@
-public class Configuracao {
+public final class Configuracao {
     private static int numeroDeInstancias = 0;
-    private static Opcoes opcoes;
+    private final Opcoes opcoes;
 
     private static Configuracao instancia;
 
-    private Configuracao() {} // Construtor privado evita instanciação externa.
+    private Configuracao() {
+        this.opcoes = new Opcoes();
+    }
 
     public static synchronized Configuracao getInstancia() {
-        if (this.instancia == null) {
-            this.instancia = new Configuracao();
+        if (instancia == null) {
+            instancia = new Configuracao();
 
-            this.opcoes = new Opcoes();
-            this.numeroDeInstancias++;
+            numeroDeInstancias++;
         }
 
-        return this.instancia;
+        return instancia;
     }
 
     public int getNumeroDeInstancias() {
         return numeroDeInstancias;
     }
     
-    private class Opcoes {
+    private final class Opcoes {
         String cor;
-        String largura;
-        String altura;
+        double largura;
+        double altura;
 
         public String getCor() {
             return this.cor;
@@ -34,30 +35,30 @@ public class Configuracao {
             this.cor = cor;
         }
 
-        public String getLargura() {
+        public double getLargura() {
             return this.largura;
         }
 
-        public void setLargura(String largura) {
+        public void setLargura(double largura) {
             this.largura = largura;
         }
 
-        public String getAltura() {
+        public double getAltura() {
             return this.altura;
         }
 
-        public void setAltura(String altura) {
+        public void setAltura(double altura) {
             this.altura = altura;
         }
     }
 
-    public void setConfiguracao(String cor, String largura, String altura) {
+    public void setConfiguracao(String cor, double largura, double altura) {
         this.opcoes.setCor(cor);
         this.opcoes.setLargura(largura);
         this.opcoes.setAltura(altura);
     }
 
     public String getConfiguracao() {
-        return this.opcoes.getCor() + ", " this.opcoes.getLargura() + ", " + this.getAltura();
+        return this.opcoes.getCor() + ", " + this.opcoes.getLargura() + ", " + this.opcoes.getAltura();
     }
 }

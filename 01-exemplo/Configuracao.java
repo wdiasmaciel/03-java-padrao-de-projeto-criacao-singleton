@@ -5,7 +5,7 @@
  * Garante uma única instância da classe em todo o sistema.
  */
 
-public class Configuracao {
+public final class Configuracao {
     private static int numeroDeInstancias = 0;
     private static Configuracao instancia;
     private Configuracao() {} // Construtor privado evita instanciação externa.
